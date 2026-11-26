@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<!-- saved from url=(0046)https://joyofelixir.com/16-introduction-to-mix -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <link rel="stylesheet" href="./Introduction to Mix - Joy of Elixir_files/flexboxgrid.css">
+  <link rel="stylesheet" href="./Introduction to Mix - Joy of Elixir_files/main.css">
+  <link rel="stylesheet" media="print" href="./Introduction to Mix - Joy of Elixir_files/print.css">
+  <script type="text/javascript" async="" src="./Introduction to Mix - Joy of Elixir_files/js"></script><script async="" src="./Introduction to Mix - Joy of Elixir_files/analytics.js"></script><script src="./Introduction to Mix - Joy of Elixir_files/highlight.pack.js" type="text/javascript"></script>
+  <script type="text/javascript">hljs.initHighlightingOnLoad();</script>
+  <link href="./Introduction to Mix - Joy of Elixir_files/css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="https://joyofelixir.com/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:title" content="Joy of Elixir">
+
+  <meta property="og:image" content="https://joyofelixir.com/images/small_logo.png">
+  <meta property="og:description" content="Joy of Elixir is a gentle introduction to programming, aimed at people who already know some things about computers, but who have little-to-no programming experience.">
+  <meta name="description" content="Joy of Elixir is an absolute beginners guide to Elixir.">
+
+
+  <title>Introduction to Mix - Joy of Elixir</title>
+</head>
+
+  <body cz-shortcut-listen="true">
+    <div class="wrapper">
+
+      <h1><a href="https://joyofelixir.com/toc.html">Joy of Elixir</a></h1>
+
+      <nav class="pagination">
+  
+  <a href="https://joyofelixir.com/15-part-3-recap/">« Previous chapter</a> <a href="https://joyofelixir.com/17-mix-dependencies/">Next
+    chapter »</a>
+  
+</nav>
+
+
+      <article>
+        <section class="major">
+  <h2 id="chapter-16">16. Introduction to Mix</h2>
+
+  <p>
+    Welcome to the final part, Part 4 of Joy of Elixir. You've done well to venture this far. The focus for this part of
+    the book is "Real World Elixir". We're going to gather all of the things that we've learned so far and build a new
+    Elixir project, just as we would do in the real world.
+  </p>
+
+  <p>
+    In this last part consisting of three chapters, we're going to work with an Elixir tool called Mix. Mix allows us to
+    create Elixir projects, allowing us to group together modules into a cohesive unit. It's a similar idea to how we
+    used a module to group together functions in the last chapter.
+  </p>
+
+  <p>
+    In the other two sections of this chapter, we'll look at how we can use other people's code. We've done <em>something like this</em> already when we've used functions from within Elixir itself, such as the ones from the <code>String</code> and <code>Map</code> modules, but we'll be bringing in extra code in the next chapter -- code that does not exist within standard Elixir.
+  </p>
+
+  <p>
+    In the final chapter of this part, we'll look at automated testing. Automated testing is a way to write code that ensures our <em>other</em> code is working correctly.
+  </p>
+
+  <p>
+    In order to work with dependencies and learn about testing, we'll first need to learn about the tool that helps with those things. That tool is called Mix. In this chapter, we're going to get started with Mix, walk through the structure of a Mix project and then move our code from the last chapter into this project.
+  </p>
+
+  <section>
+    <h3>Getting started with Mix</h3>
+
+    <p>
+      Every Mix project has an origin, and that origin is the <code>mix new</code> command. We're going to run it now:
+    </p>
+
+    <pre><code class="hljs">mix new people</code></pre>
+
+    <p>
+      This little command will create a new directory called <code>people</code> and puts some files in that directory.
+      Thankfully, it tells us what those files are so that we don't have to go in and find out for ourselves:
+    </p>
+
+    <pre><code class="plain hljs elixir">* creating README.md
+* creating .formatter.exs
+* creating .gitignore
+* creating mix.exs
+* creating lib
+* creating lib/people.ex
+* creating test
+* creating test/test_helper.exs
+* creating test/people_test.exs
+
+Your Mix project was created successfully.
+You can <span class="hljs-keyword">use</span> <span class="hljs-string">"mix"</span> to compile it, test it, <span class="hljs-keyword">and</span> <span class="hljs-symbol">more:</span>
+
+    cd people
+    mix test
+
+Run <span class="hljs-string">"mix help"</span> <span class="hljs-keyword">for</span> more commands.</code></pre>
+
+    <p>
+      Out of all of these files, the <code>mix.exs</code> file is the most important one. This file is used to declare
+      this directory is a Mix project. Think of it like "I claim this land in the name of..." without the crappy
+      colonialism that follows those kinds of statements historically.
+    </p>
+
+    <p>
+      Let's look at that file now.
+    </p>
+
+    <pre><code class="hljs elixir"><span class="hljs-class"><span class="hljs-keyword">defmodule</span> <span class="hljs-title">People.MixProject</span></span> <span class="hljs-keyword">do</span>
+  <span class="hljs-keyword">use</span> Mix.Project
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">project</span></span> <span class="hljs-keyword">do</span>
+    [
+      <span class="hljs-symbol">app:</span> <span class="hljs-symbol">:people</span>,
+      <span class="hljs-symbol">version:</span> <span class="hljs-string">"0.1.0"</span>,
+      <span class="hljs-symbol">elixir:</span> <span class="hljs-string">"~&gt; 1.10"</span>,
+      <span class="hljs-symbol">start_permanent:</span> Mix.env() == <span class="hljs-symbol">:prod</span>,
+      <span class="hljs-symbol">deps:</span> deps()
+    ]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># Run "mix help compile.app" to learn about applications.</span>
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">application</span></span> <span class="hljs-keyword">do</span>
+    [
+      <span class="hljs-symbol">extra_applications:</span> [<span class="hljs-symbol">:logger</span>]
+    ]
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-comment"># Run "mix help deps" to learn about dependencies.</span>
+  <span class="hljs-function"><span class="hljs-keyword">defp</span> <span class="hljs-title">deps</span></span> <span class="hljs-keyword">do</span>
+    [
+      <span class="hljs-comment"># {:dep_from_hexpm, "~&gt; 0.3.0"},</span>
+      <span class="hljs-comment"># {:dep_from_git, git: "https://github.com/elixir-lang/my_dep.git", tag: "0.1.0"}</span>
+    ]
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span>
+    </code></pre>
+
+    <p>
+      There's a lot of new things in here, but let's not run away screaming just yet.
+    </p>
+
+    <p>
+      This file defines a module called <code>People.MixProject</code>, and that module is used to define how our Mix
+      project behaves.
+    </p>
+
+    <p>
+      The first function, <code>project</code>, defines the name for our application (<code>app</code>), the version
+      number for the project (<code>version</code>) and the version for Elixir (<code>elixir</code>).
+    </p>
+
+    <aside>
+      <header>A quick word on <code>version</code></header>
+
+      <p>The <code>~&gt; 1.10</code> code means "any version of Elixir, but at least version 1.10, but only up to version
+        2.". So if there was an Elixir 1.99.99 sometime in the future, this project should be compatible with that
+        version, without us having to change this line at all.
+      </p>
+
+      <p>But
+        to use Elixir 2 we would need to change this line to something like:</p>
+
+      <pre><code class="hljs elixir"><span class="hljs-symbol">elixir:</span> <span class="hljs-string">"~&gt; 2.0"</span>,</code></pre>
+
+      <p>
+        And that would mean "any version of Elixir, at least version 2, but not including version 3."
+      </p>
+    </aside>
+
+    <p>
+      The remaining two settings within <code>project</code> are <code>start_permanent</code> (which we will ignore for
+      now) and <code>deps</code>, which we will not ignore.
+    </p>
+
+    <p>
+      The <code>deps</code> option allows us to include <em>other people's Mix projects</em> into our own project. This
+      is one of the big "killer features" of Mix projects -- we can bring in other people's code! Just like back in
+      Chapter 8 when we discovered Elixir itself has functions already included, we can also depend on other people's
+      code too. We'll see later on how to use this feature of Mix.
+    </p>
+
+    <p>This
+      setting within <code>project</code> calls the <code>deps</code> function, which only so far includes comments:
+    </p>
+
+    <pre><code class="hljs elixir"><span class="hljs-comment"># Run "mix help deps" to learn about dependencies.</span>
+<span class="hljs-function"><span class="hljs-keyword">defp</span> <span class="hljs-title">deps</span></span> <span class="hljs-keyword">do</span>
+  [
+    <span class="hljs-comment"># {:dep_from_hexpm, "~&gt; 0.3.0"},</span>
+    <span class="hljs-comment"># {:dep_from_git, git: "https://github.com/elixir-lang/my_dep.git", tag: "0.1.0"}</span>
+  ]
+<span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      This code hints at two possible sources for dependencies: one is called Hex, and you can find it at <a href="https://hex.pm/">Hex.pm</a>. The other source for dependencies is from Git repositories, and shows how you
+      can pull in a particular dependency from <a href="https://github.com/">GitHub</a> here.
+    </p>
+
+    <p>
+      We'll look at how to add another dependency to our project a little later on. For now, let's start by importing
+      the code from the previous chapter.
+    </p>
+  </section>
+
+  <section>
+    <h3>Bringing in the <code>Person</code> module</h3>
+
+    <p>
+      Let's copy over the <code>person.ex</code> file we created in the last chapter into our new Mix project's
+      directory. We'll put the contents of that file into <code>lib/person.ex</code>.
+    </p>
+
+    <pre><code class="hljs elixir"><span class="hljs-class"><span class="hljs-keyword">defmodule</span> <span class="hljs-title">Person</span></span> <span class="hljs-keyword">do</span>
+  defstruct <span class="hljs-symbol">first_name:</span> <span class="hljs-keyword">nil</span>,
+            <span class="hljs-symbol">last_name:</span> <span class="hljs-keyword">nil</span>,
+            <span class="hljs-symbol">birthday:</span> <span class="hljs-keyword">nil</span>,
+            <span class="hljs-symbol">location:</span> <span class="hljs-string">"home"</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">full_name</span></span>(%Person{<span class="hljs-symbol">first_name:</span> first_name, <span class="hljs-symbol">last_name:</span> last_name} = person) <span class="hljs-keyword">do</span>
+    <span class="hljs-string">"<span class="hljs-subst">#{first_name}</span> <span class="hljs-subst">#{last_name}</span>"</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">age</span></span>(%Person{<span class="hljs-symbol">birthday:</span> birthday} = person) <span class="hljs-keyword">do</span>
+    days = Date.diff(Date.utc_today(), birthday)
+    days / <span class="hljs-number">365.25</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">toggle_location</span></span>(%Person{<span class="hljs-symbol">location:</span> <span class="hljs-string">"away"</span>} = person) <span class="hljs-keyword">do</span>
+    person |&gt; set_location(<span class="hljs-string">"home"</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">toggle_location</span></span>(%Person{<span class="hljs-symbol">location:</span> <span class="hljs-string">"home"</span>} = person) <span class="hljs-keyword">do</span>
+    person |&gt; set_location(<span class="hljs-string">"away"</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">defp</span> <span class="hljs-title">set_location</span></span>(%Person{} = person, location) <span class="hljs-keyword">do</span>
+    %{person | <span class="hljs-symbol">location:</span> location}
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-class"><span class="hljs-keyword">defimpl</span> <span class="hljs-title">Inspect</span></span> <span class="hljs-keyword">do</span>
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">inspect</span></span>(
+          %Person{
+            <span class="hljs-symbol">first_name:</span> first_name,
+            <span class="hljs-symbol">last_name:</span> last_name,
+            <span class="hljs-symbol">location:</span> location
+          },
+          _
+        ) <span class="hljs-keyword">do</span>
+      <span class="hljs-string">"Person[<span class="hljs-subst">#{first_name}</span> <span class="hljs-subst">#{last_name}</span>, <span class="hljs-subst">#{location}</span>]"</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      We're going to need to make a few changes to this file. The first is that we're going to change the module
+      definition to this:
+    </p>
+
+    <pre><code class="hljs elixir"><span class="hljs-class"><span class="hljs-keyword">defmodule</span> <span class="hljs-title">People.Person</span></span> <span class="hljs-keyword">do</span></code></pre>
+
+    <p>
+      We've now added the <code>People.</code> prefix to this module to clearly indicate that this <code>Person</code>
+      module comes from the <code>People</code> Mix project. This will make it unique enough so that if any other
+      dependency of our Mix application <em>also</em> defined a <code>Person</code> module, it wouldn't conflict with
+      ours.
+    </p>
+
+    <p>
+      Let's try to run our code and see what happens. When we're in a Mix project, we can start an <code>iex</code>
+      session with this command:
+    </p>
+
+    <pre><code class="hljs">iex -S mix</code></pre>
+
+    <p>The <code>-S</code> option stands for "script", but I like to think of it as the "S" on Superman's chest, because
+      this command gives <code>iex</code> superpowers! It not only will start an <code>iex</code> session, but also load
+      the code from our Mix project at the same time.</p>
+
+    <p>
+      Unfortunately, we'll see this <code>iex</code> session crash:
+    </p>
+
+    <pre><code class="plain hljs elixir">Compiling <span class="hljs-number">1</span> file (.ex)
+
+== Compilation error <span class="hljs-keyword">in</span> file lib/person.ex ==
+** (CompileError) lib/<span class="hljs-symbol">person.ex:</span><span class="hljs-number">8</span>: Person.__struct__/0 is undefined, cannot expand struct Person.
+Make sure the struct name is correct.
+
+If the struct name exists <span class="hljs-keyword">and</span> is correct but it still cannot be found,
+you likely have cyclic <span class="hljs-keyword">module</span> usage <span class="hljs-keyword">in</span> your code
+
+    lib/<span class="hljs-symbol">person.ex:</span><span class="hljs-number">8</span>: (<span class="hljs-keyword">module</span>)</code></pre>
+
+    <p>
+      This error is occurring because Elixir cannot find a module called <code>Person</code> anymore. This is because
+      we've renamed the module to <code>People.Person</code>, which, according to Elixir, is a completely different
+      name!
+    </p>
+
+    <p>
+      The line that is causing the error is, as the error message says, line 8 of the <code>lib/person.ex</code> file.
+      Let's look at that line now:
+    </p>
+
+    <pre><code class="hljs elixir"><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">full_name</span></span>(%Person{} = person) <span class="hljs-keyword">do</span>
+  <span class="hljs-string">"<span class="hljs-subst">#{person.first_name}</span> <span class="hljs-subst">#{person.last_name}</span>"</span>
+<span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      We can fix this error by changing the module name here on the first line here too:
+    </p>
+
+    <pre><code class="hljs elixir"><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">full_name</span></span>(%People.Person{} = person) <span class="hljs-keyword">do</span>
+  <span class="hljs-string">"<span class="hljs-subst">#{person.first_name}</span> <span class="hljs-subst">#{person.last_name}</span>"</span>
+<span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      But hold! There is a shorter way of writing this code too, and a way that will be future-proof if we decide to
+      change the name of our module again. Here's the way:
+    </p>
+
+    <pre><code class="hljs elixir"><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">full_name</span></span>(%__MODULE__{} = person) <span class="hljs-keyword">do</span>
+      <span class="hljs-string">"<span class="hljs-subst">#{person.first_name}</span> <span class="hljs-subst">#{person.last_name}</span>"</span>
+    <span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      The <code>__MODULE__</code> short-hand is not Mix-specific -- it's available in any and every Elixir module, and
+      it's a short-hand way of writing the current module's name. Imagine if we had a module called
+      <code>Universe.SolarSystem.Earth.People.Person</code>. That's a mouthful! We can use <code>__MODULE__</code> to
+      avoid such mouthfuls.
+    </p>
+
+    <p>
+      Let's change all of the code in this module to use <code>__MODULE__</code> now:
+    </p>
+
+    <pre><code class="hljs elixir"><span class="hljs-class"><span class="hljs-keyword">defmodule</span> <span class="hljs-title">People.Person</span></span> <span class="hljs-keyword">do</span>
+  defstruct <span class="hljs-symbol">first_name:</span> <span class="hljs-keyword">nil</span>,
+            <span class="hljs-symbol">last_name:</span> <span class="hljs-keyword">nil</span>,
+            <span class="hljs-symbol">birthday:</span> <span class="hljs-keyword">nil</span>,
+            <span class="hljs-symbol">location:</span> <span class="hljs-string">"home"</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">full_name</span></span>(%__MODULE__{} = person) <span class="hljs-keyword">do</span>
+    <span class="hljs-string">"<span class="hljs-subst">#{person.first_name}</span> <span class="hljs-subst">#{person.last_name}</span>"</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">age</span></span>(%__MODULE__{} = person) <span class="hljs-keyword">do</span>
+    days = Date.diff(Date.utc_today(), person.birthday)
+    days / <span class="hljs-number">365.25</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">toggle_location</span></span>(%__MODULE__{<span class="hljs-symbol">location:</span> <span class="hljs-string">"away"</span>} = person) <span class="hljs-keyword">do</span>
+    person |&gt; set_location(<span class="hljs-string">"home"</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">toggle_location</span></span>(%__MODULE__{<span class="hljs-symbol">location:</span> <span class="hljs-string">"home"</span>} = person) <span class="hljs-keyword">do</span>
+    person |&gt; set_location(<span class="hljs-string">"away"</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">defp</span> <span class="hljs-title">set_location</span></span>(%__MODULE__{} = person, location) <span class="hljs-keyword">do</span>
+    %{person | <span class="hljs-symbol">location:</span> location}
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-class"><span class="hljs-keyword">defimpl</span> <span class="hljs-title">Inspect</span></span> <span class="hljs-keyword">do</span>
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">inspect</span></span>(
+          %{
+            <span class="hljs-symbol">first_name:</span> first_name,
+            <span class="hljs-symbol">last_name:</span> last_name,
+            <span class="hljs-symbol">location:</span> location
+          },
+          _
+        ) <span class="hljs-keyword">do</span>
+      <span class="hljs-string">"Person[<span class="hljs-subst">#{first_name}</span> <span class="hljs-subst">#{last_name}</span>, <span class="hljs-subst">#{location}</span>]"</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      These changes should make our code now work correctly. Let's try running <code>iex -S mix</code> again:
+    </p>
+
+    <pre><code class="hljs plain">Erlang/OTP 23 [erts-11.1.1] [source] ...
+
+Compiling 1 file (.ex)
+Generated people app
+Interactive Elixir (v1.10.4) - press Ctrl+C to exit (type h() ENTER for help)
+iex(1)&gt;</code></pre>
+
+    <p>
+      Excellent! We're now able to start up <code>iex</code>. When we do this, there's a line to show that one file is
+      being compiled (that would be <code>lib/person.ex</code>) and another line that says "Generated people app", where
+      "app" is short here for "application". What's happening here is that Mix is compiling our application's code in a
+      process that's similar to the <code>c</code> helper we saw in the last chapter, but automatically. That's one of
+      the super benefits of using Mix -- it will automatically compile our code for us!
+    </p>
+
+    <aside>
+      <header>Why compilation matters</header>
+
+      <p>
+        I don't want to spend too long belabouring the point about compilation. It's one of those nerdy words.
+      </p>
+
+      <p>
+        Compiling our code is an incredibly important step towards <em>running</em> our code. It's the step that turns
+        the code into something we, as humans, can read, into something that the computer can read easily. And it does
+        all sorts of things to help the computer read it <em>really fast</em>, converting our Elixir code into
+        <em>bytecode</em>. This <em>bytecode</em> can be read really quickly by the computer.
+      </p>
+
+      <p>
+        Yes, even faster than that nerdy
+        speed-reading friend of yours. Computers are really good at what they do.
+      </p>
+
+      <p>
+        Compilation gathers up all of our Elixir code and wraps it into a neat little package, ready for the computer to
+        run.
+      </p>
+    </aside>
+
+    <p>
+      Let's try using our <code>People.Person</code> code now in <code>iex</code>:
+    </p>
+
+    <pre><code class="hljs elixir">iex&gt; izzy = %People.Person{<span class="hljs-symbol">first_name:</span> <span class="hljs-string">"Izzy"</span>, <span class="hljs-symbol">last_name:</span> <span class="hljs-string">"Bell"</span>}
+Person[Izzy Bell, home]</code></pre>
+
+    <p>
+      Everything will work as it has done in the past, but keep in mind that we need to use the
+      <code>People.Person</code> module, not <code>Person</code>:
+    </p>
+
+    <pre><code class="hljs">iex&gt; izzy |&gt; People.Person.toggle_location</code></pre>
+
+  </section>
+  <section>
+    <h3>Using aliases for modules</h3>
+
+    <p>
+      Our <code>People.Person</code> module name is not long, but it's also not short either. What if there was a way to
+      use <code>Person</code> still? If we try to use <code>Person</code> <em>now</em>, we'll get an error:
+    </p>
+
+    <pre><code class="hljs elixir">izzy |&gt; Person.toggle_location
+<span class="console-red">** (UndefinedFunctionError) function Person.toggle_location/<span class="hljs-number">1</span> is undefined (<span class="hljs-keyword">module</span> Person is <span class="hljs-keyword">not</span> available)
+    Person.toggle_location(Person[Izzy Bell, home])</span></code></pre>
+
+    <p>
+      This is because the module is now called <code>People.Person</code>, not <code>Person!</code>. If we were to
+      absolutely insist on using <code>Person</code>, we can do that by calling <code>alias</code> first:
+    </p>
+
+    <pre><code class="hljs elixir">iex&gt; <span class="hljs-keyword">alias</span> People.Person</code></pre>
+
+    <p>
+      This is the way that we can use <code>Person</code> still:
+    </p>
+
+    <pre><code class="hljs">izzy |&gt; Person.toggle_location</code></pre>
+
+    <p>
+      This feature of Elixir comes in handy for when we want to use shorter names across our Elixir code.
+    </p>
+
+    <p>
+      You can <a href="https://elixir-lang.org/getting-started/alias-require-and-import.html#alias">read more about
+        Elixir's <code>alias</code> directive on the elixir-lang.org site</a>.
+    </p>
+
+  </section>
+
+  <section>
+    <h3>Making things neat and tidy</h3>
+
+    <p>
+      Mix isn't just about organising all your code into a specific directory. It also comes with some helpful
+      utilities, that we call "tasks". You can see a big long list of these if you run <code>mix help</code>, but be
+      warned: the list is
+      <em>very, very long</em>. Talk about intimidating!
+    </p>
+
+    <p>
+      You're not ever going to be expected to know about all of these. There will be no pop quiz. However, we will be
+      using a few of these tasks in our journey. The first one I want to introduce is one called
+      <code>mix format</code>.
+    </p>
+
+    <p>
+      Long through the ages have wars been waged about the right way to write code. Do we put semi-colons at the end of
+      lines, or not? Do we
+      use tabs for indentation (like heathens) or spaces? When is the right time to use the enter key? So many little
+      battles turn into big internet arguments. And there's nothing nerds like more than arguing about how to write
+      code. Well, except maybe Star Trek vs Star Wars.
+    </p>
+
+    <p>
+      The <code>mix format</code> task puts all these arguments to bed and tucks them in real good. The
+      <code>mix format</code> task takes any Elixir code and... <em>formats</em> it. It makes it neat and tidy!
+    </p>
+
+    <p>
+      Let's go into <code>lib/person.ex</code> and make a good ol' mess of things:
+    </p>
+
+    <pre><code class="hljs elixir"><span class="hljs-class"><span class="hljs-keyword">defmodule</span> <span class="hljs-title">People.Person</span></span> <span class="hljs-keyword">do</span>
+      defstruct <span class="hljs-symbol">first_name:</span> <span class="hljs-keyword">nil</span>, <span class="hljs-symbol">last_name:</span> <span class="hljs-keyword">nil</span>, <span class="hljs-symbol">birthday:</span> <span class="hljs-keyword">nil</span>, <span class="hljs-symbol">location:</span> <span class="hljs-string">"home"</span>
+
+      <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">full_name</span></span>(%__MODULE__{} = person) <span class="hljs-keyword">do</span> <span class="hljs-string">"<span class="hljs-subst">#{person.first_name}</span> <span class="hljs-subst">#{person.last_name}</span>"</span> <span class="hljs-keyword">end</span>
+
+      <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">age</span></span>(%__MODULE__{} = person) <span class="hljs-keyword">do</span> days = Date.diff(Date.utc_today(), person.birthday); days / <span class="hljs-number">365.25</span> <span class="hljs-keyword">end</span>
+
+      <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">toggle_location</span></span>(%__MODULE__{
+
+
+        <span class="hljs-symbol">location:</span> <span class="hljs-string">"away"</span>
+
+
+        } = person) <span class="hljs-keyword">do</span>
+        person |&gt; set_location(<span class="hljs-string">"home"</span>)
+      <span class="hljs-keyword">end</span>
+
+      <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">toggle_location</span></span>(%__MODULE__{
+
+              <span class="hljs-symbol">location:</span> <span class="hljs-string">"home"</span>
+
+              } = person) <span class="hljs-keyword">do</span>
+        person |&gt; set_location(<span class="hljs-string">"away"</span>)
+      <span class="hljs-keyword">end</span>
+
+      <span class="hljs-function"><span class="hljs-keyword">defp</span> <span class="hljs-title">set_location</span></span>(%__MODULE__{} = person, location) <span class="hljs-keyword">do</span>
+        %{person | <span class="hljs-symbol">location:</span> location}
+      <span class="hljs-keyword">end</span>
+
+      <span class="hljs-class"><span class="hljs-keyword">defimpl</span> <span class="hljs-title">Inspect</span></span> <span class="hljs-keyword">do</span>
+        <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">inspect</span></span>(%{<span class="hljs-symbol">first_name:</span> first_name,<span class="hljs-symbol">last_name:</span> last_name,<span class="hljs-symbol">location:</span> location}, _) <span class="hljs-keyword">do</span>
+          <span class="hljs-string">"Person[<span class="hljs-subst">#{first_name}</span> <span class="hljs-subst">#{last_name}</span>, <span class="hljs-subst">#{location}</span>]"</span>
+        <span class="hljs-keyword">end</span>
+      <span class="hljs-keyword">end</span>
+    <span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      Wow, what a mess. Lines are all squished together. Most of the lines have additional spaces at the start of them. There's blank lines where there doesn't need to be, and a lot more.
+    </p>
+
+    <p>
+      Let's go over into the terminal and run the <code>format</code> task now:
+    </p>
+
+    <pre><code class="hljs plain elixir"><span class="hljs-variable">$ </span>mix format</code></pre>
+
+    <p>
+      This command will format our code for us, turning it into:
+    </p>
+
+    <pre><code class="hljs elixir"><span class="hljs-class"><span class="hljs-keyword">defmodule</span> <span class="hljs-title">People.Person</span></span> <span class="hljs-keyword">do</span>
+  defstruct <span class="hljs-symbol">first_name:</span> <span class="hljs-keyword">nil</span>, <span class="hljs-symbol">last_name:</span> <span class="hljs-keyword">nil</span>, <span class="hljs-symbol">birthday:</span> <span class="hljs-keyword">nil</span>, <span class="hljs-symbol">location:</span> <span class="hljs-string">"home"</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">full_name</span></span>(%__MODULE__{} = person) <span class="hljs-keyword">do</span>
+    <span class="hljs-string">"<span class="hljs-subst">#{person.first_name}</span> <span class="hljs-subst">#{person.last_name}</span>"</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">age</span></span>(%__MODULE__{} = person) <span class="hljs-keyword">do</span>
+    days = Date.diff(Date.utc_today(), person.birthday)
+    days / <span class="hljs-number">365.25</span>
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">toggle_location</span></span>(
+        %__MODULE__{
+          <span class="hljs-symbol">location:</span> <span class="hljs-string">"away"</span>
+        } = person
+      ) <span class="hljs-keyword">do</span>
+    person |&gt; set_location(<span class="hljs-string">"home"</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">toggle_location</span></span>(
+        %__MODULE__{
+          <span class="hljs-symbol">location:</span> <span class="hljs-string">"home"</span>
+        } = person
+      ) <span class="hljs-keyword">do</span>
+    person |&gt; set_location(<span class="hljs-string">"away"</span>)
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-function"><span class="hljs-keyword">defp</span> <span class="hljs-title">set_location</span></span>(%__MODULE__{} = person, location) <span class="hljs-keyword">do</span>
+    %{person | <span class="hljs-symbol">location:</span> location}
+  <span class="hljs-keyword">end</span>
+
+  <span class="hljs-class"><span class="hljs-keyword">defimpl</span> <span class="hljs-title">Inspect</span></span> <span class="hljs-keyword">do</span>
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">inspect</span></span>(%{<span class="hljs-symbol">first_name:</span> first_name, <span class="hljs-symbol">last_name:</span> last_name, <span class="hljs-symbol">location:</span> location}, _) <span class="hljs-keyword">do</span>
+      <span class="hljs-string">"Person[<span class="hljs-subst">#{first_name}</span> <span class="hljs-subst">#{last_name}</span>, <span class="hljs-subst">#{location}</span>]"</span>
+    <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      That's a lot nicer! But it could still be a little neater. For example, the <code>defstruct</code> line at the top of the file is a bit long. Let's change that line to this:
+    </p>
+
+    <pre><code class="hljs elixir">defstruct <span class="hljs-symbol">first_name:</span> <span class="hljs-keyword">nil</span>,
+          <span class="hljs-symbol">last_name:</span> <span class="hljs-keyword">nil</span>,
+          <span class="hljs-symbol">birthday:</span> <span class="hljs-keyword">nil</span>,
+          <span class="hljs-symbol">location:</span> <span class="hljs-string">"home"</span></code></pre>
+
+    <p>
+      That's a little easier to read. A few lines of vertical code is easier to read than a long horizontal line of code. But wait! We changed this <em>mix format</em> ran! Does this mean that if we run <code>mix format</code> again that it would re-format this code back to a single line? Let's find out:
+    </p>
+
+    <pre><code class="hljs plain elixir"><span class="hljs-variable">$ </span>mix format</code></pre>
+
+    <p>
+      And if we look at our code again...
+    </p>
+
+    <pre><code class="hljs elixir">defstruct <span class="hljs-symbol">first_name:</span> <span class="hljs-keyword">nil</span>,
+      <span class="hljs-symbol">last_name:</span> <span class="hljs-keyword">nil</span>,
+      <span class="hljs-symbol">birthday:</span> <span class="hljs-keyword">nil</span>,
+      <span class="hljs-symbol">location:</span> <span class="hljs-string">"home"</span></code></pre>
+
+    <p>
+      It stayed the same? Yes! While <code>mix format</code> will re-format your code to be inline with sensible defaults, if you want to format it a little "neater", <code>mix format</code> doesn't mind and will leave that code as-is.
+    </p>
+
+    <p>
+      Whenever we're writing Elixir code, we should use <code>mix format</code> to format our code to ensure that it is as neat and tidy as it can be. It's worth nothing this too: some editors, such as Visual Studio Code with its Elixir extension, will automatically format your Elixir files whenever you save them.
+    </p>
+
+    <p>
+      Now that we've seen how to include our own code into our Mix project (and how to format it!), in the next chapter we'll be looking at how
+      to include <em>other</em> people's code.
+    </p>
+  </section>
+</section>
+
+
+      </article>
+
+      <nav class="pagination">
+  
+  <a href="https://joyofelixir.com/15-part-3-recap/">« Previous chapter</a> <a href="https://joyofelixir.com/17-mix-dependencies/">Next
+    chapter »</a>
+  
+</nav>
+
+
+      <footer>
+        <small><a href="https://joyofelixir.com/about.html">About Joy of Elixir</a></small>
+      </footer>
+    </div>
+    <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-60556315-3', 'auto');
+  ga('send', 'pageview');
+
+</script>
+
+  
+
+</body></html>

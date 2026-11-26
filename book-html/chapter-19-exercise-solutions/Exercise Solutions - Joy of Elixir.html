@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<!-- saved from url=(0033)https://joyofelixir.com/solutions -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <link rel="stylesheet" href="./Exercise Solutions - Joy of Elixir_files/flexboxgrid.css">
+  <link rel="stylesheet" href="./Exercise Solutions - Joy of Elixir_files/main.css">
+  <link rel="stylesheet" media="print" href="./Exercise Solutions - Joy of Elixir_files/print.css">
+  <script type="text/javascript" async="" src="./Exercise Solutions - Joy of Elixir_files/js"></script><script async="" src="./Exercise Solutions - Joy of Elixir_files/analytics.js"></script><script src="./Exercise Solutions - Joy of Elixir_files/highlight.pack.js" type="text/javascript"></script>
+  <script type="text/javascript">hljs.initHighlightingOnLoad();</script>
+  <link href="./Exercise Solutions - Joy of Elixir_files/css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="https://joyofelixir.com/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:title" content="Joy of Elixir">
+
+  <meta property="og:image" content="https://joyofelixir.com/images/small_logo.png">
+  <meta property="og:description" content="Joy of Elixir is a gentle introduction to programming, aimed at people who already know some things about computers, but who have little-to-no programming experience.">
+  <meta name="description" content="Joy of Elixir is an absolute beginners guide to Elixir.">
+
+
+  <title>Exercise Solutions - Joy of Elixir</title>
+</head>
+
+  <body cz-shortcut-listen="true">
+    <div class="wrapper">
+
+      <h1><a href="https://joyofelixir.com/toc.html">Joy of Elixir</a></h1>
+
+      <nav class="pagination">
+  
+  
+  <a href="https://joyofelixir.com/a-setup-and-install/">« Previous chapter</a>
+  
+  
+</nav>
+
+
+      <article>
+        <section class="break">
+  <h2>Exercise Solutions</h2>
+
+  <p>
+    This section contains solutions for all the exercises in this book. Use this only if you're stuck!
+  </p>
+
+  <section>
+    <h3>Chapter 1</h3>
+
+    <h4>Exercise 1</h4>
+
+    <p><em>Get Elixir to calculate the number of seconds in the day by multiplying the hours in a day by 60 twice. How many seconds are there in a day?</em></p>
+
+    <p>
+      There are 24 hours in a day, so we can multiply by 60 twice like this to get our answer:
+    </p>
+
+    <pre><code class="hljs">iex&gt; 24 * 60 * 60
+86400</code></pre>
+
+    <h4>Exercise 2</h4>
+
+    <p><em>Calculate the average of these numbers: 4, 8, 15, 16, 23 and 42.</em></p>
+
+    <p>
+      To calculate the average of these numbers, we need to add them all together and then divide that number by how many numbers there are, so 6.
+    </p>
+
+
+    <pre><code class="hljs">iex&gt; 4 + 8 + 15 + 16 + 23 + 42
+108
+iex&gt; 108 / 6
+18.0</code></pre>
+
+    <p>
+      Special thing to note here is that when we divide in Elixir, it will always give us a decimal representation of the number, rather than a whole number. This is why we see <code>18.0</code> instead of simply <code>18</code> here.
+    </p>
+  </section>
+
+  <section>
+    <h3>Chapter 2</h3>
+
+    <h4>Exercise 1</h4>
+
+    <p><em>If we store the number of seconds in a day using this code: <code>seconds = 86400</code>, calculate using that variable how many hours there are in 30 days.</em></p>
+
+    <p>
+      Tricky part here is that the variable is for <em>seconds</em>, but the answer we seek is for <em>hours</em>. To convert the number of seconds into hours, we need to a similar calculation to Exercise 1.1: take the number of seconds, divide by 60 to get minutes and then divide by 60 again to get how many hours are in a single day:
+    </p>
+
+    <pre><code class="hljs">iex&gt; seconds = 86400
+86400
+iex&gt; seconds / 60 / 60
+24.0</code></pre>
+
+    <p>
+      We know that there are 24 hours in a given day. So to get the number of hours in 30 days, we can multiply 24 by 30:
+    </p>
+
+    <pre><code class="hljs">iex&gt; 24.0 * 30
+720</code></pre>
+
+    <p>
+      This gives us our answer: there are 720 hours in 30 days. Doing this whole calculation in a single line would look like:
+    </p>
+
+    <pre><code class="hljs">iex&gt; seconds / 60 / 60 * 30
+720</code></pre>
+
+    <p>
+      It's possible to make this a little shorter too. At the end of this line, we're dividing by 60 and then multiplying by 30. Dividing anything by 60 and multiplying it by 30 is the same as dividing it by 2 (2 comes from dividing 60 by 30). The same could be said if we divided by 10 and multiplied by 5, or divided by 4 and multiplied by 2. So we can shorten this by dividing by 60 once, and then dividing by 2 to get the same answer:
+    </p>
+
+    <pre><code class="hljs">iex&gt; seconds / 60 / 2
+720</code></pre>
+
+    <h4>Exercise 2</h4>
+
+    <p><em>The line <code>5 / "four"</code> shows an error. Think about why this error might happen.</em></p>
+
+    <p>
+      The error that we'll see for this line is this:
+    </p>
+
+    <pre><code class="hljs elixir">iex&gt; <span class="hljs-number">5</span> / <span class="hljs-string">"four"</span>
+<span class="console-red">** (ArithmeticError) bad argument <span class="hljs-keyword">in</span> arithmetic <span class="hljs-symbol">expression:</span> <span class="hljs-number">5</span> / <span class="hljs-string">"four"</span>
+<span class="hljs-symbol">:erlang</span>./(<span class="hljs-number">5</span>, <span class="hljs-string">"four"</span>)</span></code></pre>
+
+    <p>
+      Elixir is saying here that there's a "bad argument in arithmetic expression" -- which is a confounding way to say "what you're asking me to say doesn't make sense to do!". It is not possible to divide the <em>number</em> 5 by the <em>word</em> "four". These two things are incompatible, which is why we're seeing this issue.
+    </p>
+  </section>
+
+  <section>
+    <h3>Chapter 3</h3>
+
+    <p>There are no exercises for this chapter.</p>
+  </section>
+
+  <section>
+    <h3>Chapter 4</h3>
+
+    <p>There are no exercises for this chapter.</p>
+  </section>
+
+  <section>
+    <h3>Chapter 5</h3>
+
+    <h4>Exercise 1</h4>
+
+    <p><em>Make a function which turns fahrenheit temperatures into celsius.</em></p>
+
+    <p>
+      Early on in Chapter 5, we see a function which converts celsius into fahrenheit:
+    </p>
+
+<pre><code class="hljs elixir">iex&gt; c_to_f = <span class="hljs-keyword">fn</span> (c) -&gt; c * <span class="hljs-number">1.8</span> + <span class="hljs-number">32</span> <span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      This exercise is about going the other way: converting from fahrenheit to celsius. We need to reverse the order of operations here and then turn the operations into their opposites too. Where we add, we minus. Where we multiply, we divide:
+    </p>
+
+<pre><code class="hljs elixir">iex&gt; f_to_c = <span class="hljs-keyword">fn</span> (f) -&gt; (f - <span class="hljs-number">32</span>) / <span class="hljs-number">1.8</span> <span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      We must include the brackets here on the first operation, otherwise Elixir will attempt to divide 32 by 1.8 first. Go on, try it without the brackets and see what happens.
+    </p>
+
+    <p>
+      We can run this function like this:
+    </p>
+
+<pre><code class="hljs">iex&gt; f_to_c.(104)
+40
+</code></pre>
+
+    <p>
+      If you ask Google "104 Fahrenheit in Celsius?", you'll see this is the right result:
+    </p>
+
+    <figure>
+      <img src="./Exercise Solutions - Joy of Elixir_files/google-f-to-c.png" alt="Google result for " 104="" fahrenheit="" in="" celsius="">
+      <figcaption>Google result for '104 Fahrenheit in Celsius'</figcaption>
+    </figure>
+
+    <p>
+      Other numbers should work just as well too!
+    </p>
+
+
+    <h4>Exercise 2</h4>
+
+    <p>
+      <em>Make a function which returns the number of seconds in the specified amount of days. For example, <code>seconds.(2)</code> should tell us how many seconds there are in 2 days.</em>
+    </p>
+
+    <p>
+      We know that there are 24 hours in a day, 60 minutes in an hour, and 60 seconds in an hour. So to get from days to seconds, we need to multiply by 24, then 60, then 60 again. In a function, this would look like:
+    </p>
+
+<pre><code class="hljs elixir">iex&gt; seconds = <span class="hljs-keyword">fn</span> (days) -&gt; days * <span class="hljs-number">24</span> * <span class="hljs-number">60</span> * <span class="hljs-number">60</span> <span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      We can then run this function like this:
+    </p>
+
+<pre><code class="hljs">iex&gt; seconds.(1)
+86400
+iex&gt; seconds.(2)
+172800
+</code></pre>
+
+    <h4>Exercise 3</h4>
+
+    <p><em>Make a function which takes two maps with <code>"age"</code> keys in them and returns the average age.</em></p>
+
+    <p>
+      This function needs to take two maps, and the easiest way to do that would be to have them as two separate arguments.
+    </p>
+
+<pre><code class="hljs elixir">iex&gt; average_age = <span class="hljs-keyword">fn</span> (person_1, person_2) -&gt; ...</code></pre>
+
+    We can then take out the relevant <code>age</code> values from these maps with some pattern matching:
+    <p></p>
+
+
+<pre><code class="hljs elixir">iex&gt; average_age = <span class="hljs-keyword">fn</span> (%{<span class="hljs-string">"age"</span> =&gt; age_1}, %{<span class="hljs-string">"age"</span> =&gt; age_2}) -&gt; ...</code></pre>
+
+    <p>
+      This change of the function makes it so that the function only cares about the <code>"age"</code> keys in the maps, and will ignore the rest. From there, we need to calculate the average. The way we can do that is to add together all the numbers we have, and then divide the result by the count of the things we added together.
+    </p>
+
+  <pre><code class="hljs elixir">iex&gt; average_age = <span class="hljs-keyword">fn</span> (%{<span class="hljs-string">"age"</span> =&gt; age_1}, %{<span class="hljs-string">"age"</span> =&gt; age_2}) -&gt; (age_1 + age_2) / <span class="hljs-number">2</span> <span class="hljs-keyword">end</span></code></pre>
+
+
+    <p>We can then run this function like this:</p>
+
+<pre><code class="hljs elixir">average_age.(%{<span class="hljs-string">"age"</span> =&gt; <span class="hljs-number">15</span>}, %{<span class="hljs-string">"age"</span> =&gt; <span class="hljs-number">45</span>})
+<span class="hljs-number">30.0</span></code></pre>
+
+    <p>
+      It's important to note that both of the maps have to have the <code>"age"</code> key, otherwise this code will not work:
+    </p>
+
+<pre><code class="hljs elixir">average_age.(%{<span class="hljs-string">"age"</span> =&gt; <span class="hljs-number">15</span>}, %{<span class="hljs-string">"name"</span> =&gt; <span class="hljs-string">"Izzy"</span>})
+<span class="console-red">** (FunctionClauseError) no function clause matching <span class="hljs-keyword">in</span> <span class="hljs-symbol">:erl_eval</span>.<span class="hljs-string">"-inside-an-interpreted-fun-"</span>/<span class="hljs-number">2</span></span>
+
+The following arguments were given to <span class="hljs-symbol">:erl_eval</span>.<span class="hljs-string">"-inside-an-interpreted-fun-"</span>/<span class="hljs-number">2</span>:
+
+    <span class="hljs-comment"># 1</span>
+    %{<span class="console-green"><span class="hljs-string">"age"</span></span> =&gt; <span class="hljs-number">15</span>}
+
+    <span class="hljs-comment"># 2</span>
+    %{<span class="console-green"><span class="hljs-string">"name"</span></span> =&gt; <span class="console-green"><span class="hljs-string">"Izzy"</span></span>}</code></pre>
+
+    <p>
+      This error shows that the arguments that we passed do not match what the function expects. It helpfully shows us what we've passed, so that we can see for ourselves that the 2nd argument does not fit the criteria of needing an <code>"age"</code> key.
+    </p>
+  </section>
+
+  <section>
+    <h3>Chapter 6</h3>
+
+    <p><em>Make a function that takes either a map containing a "name" and "age", or just a map containing "name". Change the output depending on if "age" is present. What happens if you switch the order of the function clauses? What can you learn from this?</em></p>
+
+    <p>
+      For this, we can use a function that pattern matches on what keys are in the map. We'll call this function <code>about</code> because it's going to tell us about a person:
+    </p>
+
+    <pre><code class="hljs elixir">iex&gt; about = <span class="hljs-keyword">fn</span>
+  %{<span class="hljs-string">"name"</span> =&gt; name, <span class="hljs-string">"age"</span> =&gt; age} -&gt;
+    <span class="hljs-string">"<span class="hljs-subst">#{name}</span> is <span class="hljs-subst">#{age}</span> years old"</span>
+  %{<span class="hljs-string">"name"</span> =&gt; name} -&gt;
+    <span class="hljs-string">"I don't know how old <span class="hljs-subst">#{name}</span> is!"</span>
+<span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      We can call the function with a map that contains a <code>"name"</code> and <code>"age"</code> key:
+    </p>
+
+    <pre><code class="hljs elixir">iex&gt; about.(%{<span class="hljs-string">"name"</span> =&gt; <span class="hljs-string">"Ryan"</span>, <span class="hljs-string">"age"</span> =&gt; <span class="hljs-number">31</span>})</code></pre>
+
+    <p>
+      This map matches the <em>first</em> clause:
+    </p>
+
+    <pre><code class="hljs elixir">iex&gt; about = <span class="hljs-keyword">fn</span>
+  %{<span class="hljs-string">"name"</span> =&gt; name, <span class="hljs-string">"age"</span> =&gt; age} -&gt;
+    <span class="hljs-string">"<span class="hljs-subst">#{name}</span> is <span class="hljs-subst">#{age}</span> years old"</span>
+  <span class="unused-clause">%{<span class="hljs-string">"name"</span> =&gt; name} -&gt;
+    <span class="hljs-string">"I don't know how old <span class="hljs-subst">#{name}</span> is!"</span></span>
+<span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      Or we can call it with a map with just a name key:
+    </p>
+
+    <pre><code class="hljs elixir">iex&gt; about.(%{<span class="hljs-string">"name"</span> =&gt; <span class="hljs-string">"Izzy"</span>})</code></pre>
+
+    <p>
+      This map matches the <em>second</em> clause, because the first clause requires <em>both</em> a <code>"name"</code> and <code>"age"</code> key.
+    </p>
+
+    <pre><code class="hljs elixir">iex&gt; about = <span class="hljs-keyword">fn</span>
+  <span class="unused-clause">%{<span class="hljs-string">"name"</span> =&gt; name, <span class="hljs-string">"age"</span> =&gt; age} -&gt;
+    <span class="hljs-string">"<span class="hljs-subst">#{name}</span> is <span class="hljs-subst">#{age}</span> years old"</span></span>
+  %{<span class="hljs-string">"name"</span> =&gt; name} -&gt;
+    <span class="hljs-string">"I don't know how old <span class="hljs-subst">#{name}</span> is!"</span>
+<span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      The last part of the exercise asks: "What happens if you switch the order of the function clauses?". Let's try it. We'll reorder the function:
+    </p>
+
+    <pre><code class="hljs elixir">iex&gt; about = <span class="hljs-keyword">fn</span>
+  %{<span class="hljs-string">"name"</span> =&gt; name} -&gt;
+    <span class="hljs-string">"I don't know how old <span class="hljs-subst">#{name}</span> is!"</span>
+  %{<span class="hljs-string">"name"</span> =&gt; name, <span class="hljs-string">"age"</span> =&gt; age} -&gt;
+    <span class="hljs-string">"<span class="hljs-subst">#{name}</span> is <span class="hljs-subst">#{age}</span> years old"</span>
+<span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      And then we'll try to run it:
+    </p>
+
+
+    <pre><code class="hljs elixir">iex&gt; about.(%{<span class="hljs-string">"name"</span> =&gt; <span class="hljs-string">"Ryan"</span>, <span class="hljs-string">"age"</span> =&gt; <span class="hljs-number">31</span>})</code></pre>
+
+    <p>
+      This map matches the <em>first</em> clause because the first clause only needs a <code>"name"</code> key to match its pattern:
+    </p>
+
+    <pre><code class="hljs elixir">iex&gt; about = <span class="hljs-keyword">fn</span>
+  %{<span class="hljs-string">"name"</span> =&gt; name} -&gt;
+    <span class="hljs-string">"I don't know how old <span class="hljs-subst">#{name}</span> is!"</span>
+  %{<span class="hljs-string">"name"</span> =&gt; name, <span class="hljs-string">"age"</span> =&gt; age} -&gt;
+    <span class="hljs-string">"<span class="hljs-subst">#{name}</span> is <span class="hljs-subst">#{age}</span> years old"</span>
+<span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      This may be unexpected; it may be expected to match the <em>second</em> clause, the one with both <code>"name"</code> and <code>"age"</code>. But this will not happen, because the first clause is really relaxed: it only expects <code>"name"</code>
+    </p>
+
+    <p>
+      This is hopefully a good lesson in pattern matching in Elixir. A good rule to follow is that your clauses should be ordered from most-specific to least-specific. If you do not order your clauses like this, then you may have a clause matching before others unexpectedly.
+    </p>
+  </section>
+
+  <section>
+    <h3>Chapter 7</h3>
+
+    <p>There are no exercises for this chapter.</p>
+  </section>
+
+  <section>
+    <h3>Chapter 8</h3>
+
+    <h4>Exercise 1</h4>
+
+    <p>
+      <em>Make a program that generates a very short story. Get it to take some input of a person, a place and an object -- using <code>IO.gets/1</code> and combine all three into a little sentence, output with <code>IO.puts/1</code></em>
+    </p>
+
+    <p>
+      What we're looking to output to the screen is a string containing a <code>person</code>, a <code>place</code> and an <code>object</code>. Something like this:
+    </p>
+
+    <pre><code class="hljs">I suggest it was [Colonel Mustard], in the [Ballroom], with the [Revolver]</code></pre>
+
+    <p>
+      First, we need to collect the pieces:
+    </p>
+
+    <p>
+      person = IO.gets("Whodunit? ")
+      place = IO.gets("Where? ")
+      object = IO.gets("With what? ")
+    </p>
+
+    <p>
+      We'll need to trim all of these, as when <code>IO.gets/1</code> gives us our values it will include a new line at the end:
+    </p>
+
+    <pre><code class="hljs elixir">person = <span class="hljs-string">"Colonel Mustard\n"</span></code></pre>
+
+    <p>
+      This will lead to our output to look a little... strange:
+    </p>
+
+    <pre><code class="hljs">I suggest it was [Colonel Mustard]
+, in the [Ballroom]
+, with the [Revolver]</code></pre>
+
+    <p>
+      We can strip it like this:
+    </p>
+
+<pre><code class="hljs elixir">person = String.trim(IO.gets(<span class="hljs-string">"Whodunit? "</span>))
+place = String.trim(IO.gets(<span class="hljs-string">"Where? "</span>))
+object = String.trim(IO.gets?(<span class="hljs-string">"With what? "</span>))</code></pre>
+
+  <p>
+    (We'll see a cleaner way of writing this code in Chapter 10's exercise solutions!)
+  </p>
+
+  <p>
+    With everything collected, now we can output it:
+  </p>
+
+  <pre><code class="hljs elixir">IO.puts <span class="hljs-string">"I suggest it was [<span class="hljs-subst">#{person}</span>] in the [<span class="hljs-subst">#{place}</span>] with the [<span class="hljs-subst">#{object}</span>]"</span></code></pre>
+
+  <p>
+    The whole program looks like this:
+  </p>
+
+  <pre><code class="hljs elixir">person = String.trim(IO.gets(<span class="hljs-string">"Whodunit? "</span>))
+place = String.trim(IO.gets(<span class="hljs-string">"Where? "</span>))
+object = String.trim(IO.gets(<span class="hljs-string">"With what? "</span>))
+
+IO.puts <span class="hljs-string">"I suggest it was [<span class="hljs-subst">#{person}</span>] in the [<span class="hljs-subst">#{place}</span>] with the [<span class="hljs-subst">#{object}</span>]"</span></code></pre>
+
+  <p>
+    If we put this code into a file called <code>clue.ex</code> and run it with <code>elixir clue.ex</code>, and answer all its prompts, we'll see the output we wished for:
+  </p>
+
+  <pre><code class="hljs">I suggest it was [Colonel Mustard], in the [Ballroom], with the [Revolver]</code></pre>
+
+  <h4>Exercise 2</h4>
+
+  <p><em>Ponder on what happens when you remove the <code>IO.puts</code> from the beginning of Line 3 in <code>greet.exs</code> and then run the program with <code>elixir greet.exs</code>. Think about how this would be different if you put that code into an <code>iex</code> prompt.</em></p>
+
+  <p>
+    If we remove the <code>IO.puts</code> line from <code>greet.exs</code>, nothing will be output. This is different from the <code>iex</code> prompt, which will show us the string, with the <code>name</code> and <code>age</code> variables put in their right place:
+  </p>
+
+  <pre><code class="hljs elixir">iex&gt; <span class="hljs-string">"Hello, <span class="hljs-subst">#{String.trim(name)}</span>! You're <span class="hljs-subst">#{String.trim(age)}</span>? That's so old!"</span>
+<span class="hljs-string">"Hello, Ryan! You're 31? That's so old!"</span></code></pre>
+
+  <p>
+    This is because <code>iex</code> is a Read-Eval-Print Loop, it will read in the code, evaluate it, and print (or output) whatever the code tells it to do. This is different from running the program <code>greet.exs</code>, because that only outputs when we tell it to do so. When we remove the <code>IO.puts</code> from the beginning of the line, we're telling it to evaluate the string, but <em>not</em> to output it.
+  </p>
+  </section>
+
+  <section>
+    <h3>Chapter 9</h3>
+
+    <h4>Exercise 1</h4>
+
+    <p>
+      <em>Use a combination of <code>Enum.map/2</code> and <code>String.replace/3</code> to replace all the e's in these words with another letter of your choosing: <code>["a", "very", "fine", "collection", "of", "words", "enunciated"]</code></em>
+    </p>
+
+    <p>
+      If we wanted to replace the letter "e" in the word "very", we can do that easily with <code>String.replace/3</code>. The three arguments are the string we want to change, what in that string we want to replace and what we want to replace it with.
+    </p>
+
+    <pre><code class="hljs elixir">iex&gt; String.replace(<span class="hljs-string">"very"</span>, <span class="hljs-string">"e"</span>, <span class="hljs-string">"a"</span>)
+<span class="hljs-string">"vary"</span></code></pre>
+
+    <p>
+      To do this with a list of strings, we must employ <code>Enum.map/2</code>. The two arguments here are the word list, and then a function to run over each of them:
+    </p>
+
+    <pre><code class="hljs elixir">iex&gt; words = [<span class="hljs-string">"a"</span>, <span class="hljs-string">"very"</span>, <span class="hljs-string">"fine"</span>, <span class="hljs-string">"collection"</span>, <span class="hljs-string">"of"</span>, <span class="hljs-string">"words"</span>, <span class="hljs-string">"enunciated"</span>]
+[<span class="hljs-string">"a"</span>, <span class="hljs-string">"very"</span>, <span class="hljs-string">"fine"</span>, <span class="hljs-string">"collection"</span>, <span class="hljs-string">"of"</span>, <span class="hljs-string">"words"</span>, <span class="hljs-string">"enunciated"</span>]
+iex&gt; Enum.map(words, <span class="hljs-keyword">fn</span>(word) -&gt; String.replace(word, <span class="hljs-string">"e"</span>, <span class="hljs-string">"a"</span>) <span class="hljs-keyword">end</span>)
+[<span class="hljs-string">"a"</span>, <span class="hljs-string">"vary"</span>, <span class="hljs-string">"fina"</span>, <span class="hljs-string">"collaction"</span>, <span class="hljs-string">"of"</span>, <span class="hljs-string">"words"</span>, <span class="hljs-string">"anunciatad"</span>]
+</code></pre>
+
+    <p>
+      The words have now all had their "e" letters replaced with "a", which makas tha word list look a littla stranga, don't you rackon?
+    </p>
+
+    <p>
+      We can write this a little shorter by using the capture operator:
+    </p>
+
+  <pre><code class="hljs elixir">iex&gt; Enum.map(words, &amp;(String.replace(&amp;<span class="hljs-number">1</span>, <span class="hljs-string">"e"</span>, <span class="hljs-string">"a"</span>)))
+[<span class="hljs-string">"a"</span>, <span class="hljs-string">"vary"</span>, <span class="hljs-string">"fina"</span>, <span class="hljs-string">"collaction"</span>, <span class="hljs-string">"of"</span>, <span class="hljs-string">"words"</span>, <span class="hljs-string">"anunciatad"</span>]
+</code></pre>
+
+    <h4>Exercise 2</h4>
+
+    <p><em>Use <code>Enum.reduce/2</code> to multiply these numbers together: <code>[2, 4, 991, 2543]</code></em></p>
+
+    <p>
+      The final example of <code>Enum.reduce/2</code> shows us how to add together a list of scores:
+    </p>
+
+    <pre><code class="hljs elixir">iex&gt; scores = [<span class="hljs-number">74</span>, <span class="hljs-number">79</span>, <span class="hljs-number">89</span>, <span class="hljs-number">32</span>, <span class="hljs-number">79</span>, <span class="hljs-number">70</span>, <span class="hljs-number">32</span>, <span class="hljs-number">69</span>, <span class="hljs-number">76</span>, <span class="hljs-number">73</span>, <span class="hljs-number">88</span>, <span class="hljs-number">73</span>, <span class="hljs-number">82</span>, <span class="hljs-number">31</span>]
+[<span class="hljs-number">74</span>, <span class="hljs-number">79</span>, <span class="hljs-number">89</span>, <span class="hljs-number">32</span>, <span class="hljs-number">79</span>, <span class="hljs-number">70</span>, <span class="hljs-number">32</span>, <span class="hljs-number">69</span>, <span class="hljs-number">76</span>, <span class="hljs-number">73</span>, <span class="hljs-number">88</span>, <span class="hljs-number">73</span>, <span class="hljs-number">82</span>, <span class="hljs-number">31</span>]
+iex&gt; Enum.reduce(scores, <span class="hljs-keyword">fn</span> (score, sum) -&gt; sum + score <span class="hljs-keyword">end</span>)
+<span class="hljs-number">947</span></code></pre>
+
+    <p>
+      We can adapt this to multiply together our new list:
+    </p>
+
+    <pre><code class="hljs elixir">iex&gt; numbers = [<span class="hljs-number">2</span>, <span class="hljs-number">4</span>, <span class="hljs-number">991</span>, <span class="hljs-number">2543</span>]
+[<span class="hljs-number">2</span>, <span class="hljs-number">4</span>, <span class="hljs-number">991</span>, <span class="hljs-number">2543</span>]
+iex&gt; Enum.reduce(numbers, <span class="hljs-keyword">fn</span> (number, sum) -&gt; sum * number <span class="hljs-keyword">end</span>)
+<span class="hljs-number">20160904</span></code></pre>
+  </section>
+
+  <section>
+    <h3>Chapter 10</h3>
+
+    <p><em>Use your newfound knowledge of the pipe operator to re-write your solution to Chapter 8's first exercise.</em></p>
+
+    <p>
+      As a little refresher, here's what our end solution to Chapter 8 looked like:
+    </p>
+
+
+    <pre><code class="hljs elixir">person = String.trim(IO.gets(<span class="hljs-string">"Whodunit? "</span>))
+place = String.trim(IO.gets(<span class="hljs-string">"Where? "</span>))
+object = String.trim(IO.gets(<span class="hljs-string">"With what? "</span>))
+
+IO.puts <span class="hljs-string">"I suggest it was [<span class="hljs-subst">#{person}</span>] in the [<span class="hljs-subst">#{place}</span>] with the [<span class="hljs-subst">#{object}</span>]"</span></code></pre>
+
+    <p>
+      We have to read this code from the inside-out -- we read the argument that's passed to <code>IO.gets/1</code>, then we need to read <code>IO.gets/1</code> itself to understand that, then we read the <code>String.trim/1</code> function.
+    </p>
+
+    <p>
+      The pipe operator can make this code easier to understand:
+    </p>
+
+    <pre><code class="hljs elixir">person = <span class="hljs-string">"Whodunit? "</span> |&gt; IO.gets |&gt; String.trim
+place = <span class="hljs-string">"Where? "</span> |&gt; IO.gets |&gt; String.trim
+object = <span class="hljs-string">"With what?"</span> |&gt; IO.gets |&gt; String.trim</code></pre>
+
+    <p>
+      Now our code reads left-to-right, just like a sentence.
+    </p>
+
+    <p>
+      For bonus points, we can take out this repetition and move it into a function:
+    </p>
+
+    <pre><code class="hljs elixir">question = <span class="hljs-keyword">fn</span> (question) -&gt;
+  IO.gets(<span class="hljs-string">"<span class="hljs-subst">#{question}</span> "</span>) |&gt; String.trim
+<span class="hljs-keyword">end</span>
+
+person = question.(<span class="hljs-string">"Whodunit?"</span>)
+place = question.(<span class="hljs-string">"Where?"</span>)
+object = question.(<span class="hljs-string">"With what?"</span>)
+
+IO.puts <span class="hljs-string">"I suggest it was [<span class="hljs-subst">#{person}</span>] in the [<span class="hljs-subst">#{place}</span>] with the [<span class="hljs-subst">#{object}</span>]"</span></code></pre>
+  </section>
+
+    <p>
+      When we run this code again, it will work just the same. The function is the same, but the form is now a lot cleaner with the pipe.
+    </p>
+
+  <section>
+    <h3>Chapter 11</h3>
+
+    <ul>
+      <li>
+        Can you make Elixir write a program for itself? Put the following code into a file called <code>script.ex</code> with <code>File.write/2</code>, writing to a file called <code>generated.ex</code>. Here's the code that should go in <code>script.ex</code>: <code>IO.puts "This file was generated from Elixir"</code>. When we run <code>elixir script.ex</code>, we should then be able to run <code>elixir that-file.ex</code> and see our output.
+      </li>
+      <li>
+        Figure out what happens if you try to delete a file that doesn't exist with <code>File.rm/1</code>. Is this what you expected to happen?
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Chapter 12</h3>
+
+    <p>There are no exercises for this chapter.</p>
+  </section>
+
+  <section>
+    <h3>Chapter 13</h3>
+
+    <p>There are no exercises for this chapter.</p>
+  </section>
+
+  <section>
+    <h3>Chapter 14</h3>
+
+    <p>There are no exercises for this chapter.</p>
+  </section>
+
+  <section>
+    <h3>Chapter 15</h3>
+
+    <p>There are no exercises for this chapter.</p>
+  </section>
+
+  <section>
+    <h3>Chapter 16</h3>
+
+    <p>There are no exercises for this chapter.</p>
+  </section>
+
+  <section>
+    <h3>Chapter 17</h3>
+
+    <p><em>Add a new route that accepts a date in the format of <code>1987-12-04</code> as a parameter. Use your <code>Person.age</code> function to return how old this would make the person.</em></p>
+
+    <p>
+      The first step here is to add a new route to <code>People.Router</code>, defined in <code>lib/router.ex</code>
+    </p>
+
+    <pre><code class="hljs elixir"><span class="hljs-class"><span class="hljs-keyword">defmodule</span> <span class="hljs-title">People.Router</span></span> <span class="hljs-keyword">do</span>
+  <span class="hljs-keyword">use</span> Plug.Router
+
+  plug(<span class="hljs-symbol">:match</span>)
+  plug(<span class="hljs-symbol">:dispatch</span>)
+
+  get(<span class="hljs-string">"hello/:name"</span>, <span class="hljs-symbol">to:</span> People.Hello)
+  get(<span class="hljs-string">"goodbye/:name"</span>, <span class="hljs-symbol">to:</span> People.Goodbye)
+  get(<span class="hljs-string">"age/:birthday"</span>, <span class="hljs-symbol">to:</span> People.Age)
+
+  match _ <span class="hljs-keyword">do</span>
+    send_resp(conn, <span class="hljs-number">404</span>, <span class="hljs-string">"there's nothing here"</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      This route goes to a plug that does not exist, and so we will need to define a module with an <code>init</code> and <code>call</code> function inside it:
+    </p>
+
+    <pre><code class="hljs elixir"><span class="hljs-class"><span class="hljs-keyword">defmodule</span> <span class="hljs-title">People.Age</span></span> <span class="hljs-keyword">do</span>
+  <span class="hljs-keyword">import</span> Plug.Conn
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">init</span></span>(options), <span class="hljs-symbol">do:</span> options
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">call</span></span>(conn, _opts) <span class="hljs-keyword">do</span>
+    conn
+    |&gt; put_resp_content_type(<span class="hljs-string">"text/plain"</span>)
+    |&gt; send_resp(<span class="hljs-number">200</span>, <span class="hljs-string">"You are <span class="hljs-subst">#{age}</span> years old!"</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      Inside the <code>call</code> function here, we do not have an <code>age</code> variable yet. We'll need to calculate that using the <code>Person.age/1</code> function... but that function takes a <code>Person</code> struct, and that struct must contain a value for <code>birthday</code> so that our calculation works. We need something in this shape:
+    </p>
+
+    <pre><code class="hljs elixir">%Person{<span class="hljs-symbol">birthday:</span> <span class="hljs-string">"1987-12-04"</span>}</code></pre>
+
+    <p>
+      But instead of a hard-coded birthday, we need the value from the parameter. Let's pull that out using pattern matching first:
+    </p>
+
+    <pre><code class="hljs elixir"><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">call</span></span>(%Plug.Conn{<span class="hljs-symbol">params:</span> %{<span class="hljs-string">"birthday"</span> =&gt; birthday}} = conn, _opts) <span class="hljs-keyword">do</span>
+  conn
+  |&gt; put_resp_content_type(<span class="hljs-string">"text/plain"</span>)
+  |&gt; send_resp(<span class="hljs-number">200</span>, <span class="hljs-string">"You are <span class="hljs-subst">#{age}</span> years old!"</span>)
+<span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      Now we will have a <code>birthday</code> value that we can use to construct a person struct:
+    </p>
+
+    <pre><code class="hljs elixir"><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">call</span></span>(%Plug.Conn{<span class="hljs-symbol">params:</span> %{<span class="hljs-string">"birthday"</span> =&gt; birthday}} = conn, _opts) <span class="hljs-keyword">do</span>
+  age = %People.Person{<span class="hljs-symbol">birthday:</span> birthday} |&gt; People.Person.age
+
+  conn
+  |&gt; put_resp_content_type(<span class="hljs-string">"text/plain"</span>)
+  |&gt; send_resp(<span class="hljs-number">200</span>, <span class="hljs-string">"You are <span class="hljs-subst">#{age}</span> years old!"</span>)
+<span class="hljs-keyword">end</span></code></pre>
+
+    <p>
+      This will get us <em>most</em> of the way there, but if we attempt to run the code now we'll see it blow up:
+    </p>
+
+    <pre><code class="hljs elixir">
+<span class="console-red">[timestamp] [error] <span class="hljs-comment">#PID&lt;0.394.0&gt; running People.Router (connection #PID&lt;0.384.0&gt;, stream id 3) terminated</span>
+  <span class="hljs-symbol">Server:</span> <span class="hljs-symbol">localhost:</span><span class="hljs-number">4001</span> (http)
+  <span class="hljs-symbol">Request:</span> GET /age/<span class="hljs-number">1987</span><span class="hljs-number">-12</span>-04
+  ** (exit) an exception was <span class="hljs-symbol">raised:</span>
+      ** (FunctionClauseError) no function clause matching <span class="hljs-keyword">in</span> Date.diff/<span class="hljs-number">2</span>
+          (elixir <span class="hljs-number">1.10</span>.<span class="hljs-number">4</span>) lib/calendar/<span class="hljs-symbol">date.ex:</span><span class="hljs-number">577</span>: Date.diff(<span class="hljs-string">~D[2021-02-03]</span>, <span class="hljs-string">"1987-12-04"</span>)
+          (people 0.<span class="hljs-number">1.0</span>) lib/<span class="hljs-symbol">person.ex:</span><span class="hljs-number">12</span>: People.Person.age/<span class="hljs-number">1</span>
+          (people 0.<span class="hljs-number">1.0</span>) lib/<span class="hljs-symbol">age.ex:</span><span class="hljs-number">7</span>: People.Age.call/<span class="hljs-number">2</span>
+          (people 0.<span class="hljs-number">1.0</span>) lib/plug/<span class="hljs-symbol">router.ex:</span><span class="hljs-number">284</span>: People.Router.dispatch/<span class="hljs-number">2</span>
+          (people 0.<span class="hljs-number">1.0</span>) lib/<span class="hljs-symbol">router.ex:</span><span class="hljs-number">1</span>: People.Router.plug_builder_call/<span class="hljs-number">2</span></span></code></pre>
+
+  <p>
+    This exception is pointing squarely at our <code>People.Person.age</code> function, and at its use of <code>Date.diff/2</code>. This function takes two dates, but we've given it a date and a string. So we need to convert the <code>birthday</code> variable into a date!
+  </p>
+
+  <pre><code class="hljs elixir"><span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">call</span></span>(%Plug.Conn{<span class="hljs-symbol">params:</span> %{<span class="hljs-string">"birthday"</span> =&gt; birthday}} = conn, _opts) <span class="hljs-keyword">do</span>
+    age = %People.Person{<span class="hljs-symbol">birthday:</span> Date.from_iso8601!(birthday)} |&gt; People.Person.age
+
+    conn
+    |&gt; put_resp_content_type(<span class="hljs-string">"text/plain"</span>)
+    |&gt; send_resp(<span class="hljs-number">200</span>, <span class="hljs-string">"You are <span class="hljs-subst">#{age}</span> years old!"</span>)
+  <span class="hljs-keyword">end</span></code></pre>
+
+  <p>
+    This will then ensure that when the birthday goes through to <code>People.Person.age</code> that it's a date, and we can then compare two dates with <code>Date.diff/2</code>. A tricky little step, wasn't that?
+  </p>
+
+  <p>
+    It's also worth pointing out here that we use <code>People.Person</code> to refer to that module twice, but we could use only <code>Person</code> if we aliased the module at the top of <code>Person.Age</code>
+  </p>
+
+  <pre><code class="hljs elixir"><span class="hljs-class"><span class="hljs-keyword">defmodule</span> <span class="hljs-title">People.Age</span></span> <span class="hljs-keyword">do</span>
+  <span class="hljs-keyword">import</span> Plug.Conn
+  <span class="hljs-keyword">alias</span> People.Person
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">init</span></span>(options), <span class="hljs-symbol">do:</span> options
+
+  <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">call</span></span>(%Plug.Conn{<span class="hljs-symbol">params:</span> %{<span class="hljs-string">"birthday"</span> =&gt; birthday}} = conn, _opts) <span class="hljs-keyword">do</span>
+    age = %Person{<span class="hljs-symbol">birthday:</span> Date.from_iso8601!(birthday)} |&gt; Person.age
+
+    conn
+    |&gt; put_resp_content_type(<span class="hljs-string">"text/plain"</span>)
+    |&gt; send_resp(<span class="hljs-number">200</span>, <span class="hljs-string">"You are <span class="hljs-subst">#{age}</span> years old!"</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">end</span></code></pre>
+
+  <p>
+    This makes our code a little bit longer vertically, for the sake of saving some horizontal length.
+  </p>
+  </section>
+</section>
+
+
+      </article>
+
+      <nav class="pagination">
+  
+  
+  <a href="https://joyofelixir.com/a-setup-and-install/">« Previous chapter</a>
+  
+  
+</nav>
+
+
+      <footer>
+        <small><a href="https://joyofelixir.com/about.html">About Joy of Elixir</a></small>
+      </footer>
+    </div>
+    <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-60556315-3', 'auto');
+  ga('send', 'pageview');
+
+</script>
+
+  
+
+</body></html>
