@@ -5,25 +5,26 @@
 # Tests during chapter CONDITIONAL CODE
 ## Subchapter CASE
 IO.puts("Testando Condicional CASE:")
+# Comment this code if you want to test the WITH CONDITIONAL (below)
+{:ok, reversed_haiku} = File.read("reversed-haiku.txt")
 
-# {:ok, reversed_haiku} = File.read("reversed-haiku.txt")
-# reversed_haiku =
-#   case File.read("reversed-haiku.txt") do
-#     {:ok, reversed_haiku} -> reversed_haiku
-#     {:error, :enoent} -> IO.puts("Could not find file reversed-haiku.txt")
-#     {:error, _} -> IO.puts("Something unexpected happened, please try again")
-#   end
+reversed_haiku =
+  case File.read("reversed-haiku.txt") do
+    {:ok, reversed_haiku} -> reversed_haiku
+    {:error, :enoent} -> IO.puts("Could not find file reversed-haiku.txt")
+    {:error, _} -> IO.puts("Something unexpected happened, please try again")
+  end
 
-# haiku =
-#   reversed_haiku
-#   |> String.split("\r\n")
-#   |> Enum.map(&String.reverse/1)
-#   |> Enum.join("\r\n")
+haiku =
+  reversed_haiku
+  |> String.split("\r\n")
+  |> Enum.map(&String.reverse/1)
+  |> Enum.join("\r\n")
 
-# case File.write("./haiku.txt", haiku) do
-#   :ok -> IO.puts("Arquivo criado com sucesso!")
-#   {:error, reason} -> {:error, reason}
-# end
+case File.write("./haiku.txt", haiku) do
+  :ok -> IO.puts("Arquivo criado com sucesso!")
+  {:error, reason} -> {:error, reason}
+end
 
 IO.puts("")
 IO.puts("--------------------------------")
@@ -63,7 +64,7 @@ IO.puts("")
 IO.puts("--------------------------------")
 IO.puts("")
 
-## Subchapter with
+## Subchapter WITH
 IO.puts("Testando Condicional WITH :")
 
 ### Getting file name from a map, lets say:
