@@ -1,0 +1,44 @@
+defmodule Pessoas.Pessoa do
+  defstruct nome: nil,
+            sobrenome: nil,
+            data_nascimento: nil,
+            localizacao: "casa"
+
+  def nome_completo(%__MODULE__{nome: nome, sobrenome: sobrenome}) do
+    "#{nome} #{sobrenome}"
+  end
+
+  def idade(%__MODULE__{data_nascimento: %Date{} = data_nascimento}) do
+    dias = Date.diff(Date.utc_today(), data_nascimento)
+    {:ok, dias / 365.25}
+  end
+
+  def idade(%__MODULE__{data_nascimento: _data_nascimento}) do
+    {:error, :data_invalida}
+  end
+
+  def alternar_localizacao(%__MODULE__{localizacao: "fora"} = pessoa) do
+    pessoa |> escolher_localizacao("casa")
+  end
+
+  def alternar_localizacao(%__MODULE__{localizacao: "casa"} = pessoa) do
+    pessoa |> escolher_localizacao("fora")
+  end
+
+  defp escolher_localizacao(%__MODULE__{} = pessoa, localizacao) do
+    %__MODULE__{pessoa | localizacao: localizacao}
+  end
+
+  defimpl Inspect do
+    def inspect(
+          %{
+            nome: nome,
+            sobrenome: sobrenome,
+            localizacao: localizacao
+          },
+          _
+        ) do
+      "Pessoa[#{nome} #{sobrenome}, #{localizacao}] criada"
+    end
+  end
+end
