@@ -10,7 +10,7 @@ defmodule Pessoas.Pessoa do
 
   def idade(%__MODULE__{data_nascimento: %Date{} = data_nascimento}) do
     dias = Date.diff(Date.utc_today(), data_nascimento)
-    {:ok, dias / 365.25}
+    {:ok, (dias / 365.25) |> Float.round(2)}
   end
 
   def idade(%__MODULE__{data_nascimento: _data_nascimento}) do
