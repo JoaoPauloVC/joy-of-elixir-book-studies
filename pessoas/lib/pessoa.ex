@@ -4,6 +4,27 @@ defmodule Pessoas.Pessoa do
             data_nascimento: nil,
             localizacao: "casa"
 
+  @doc """
+    Une o nome e sobrenome de uma Pessoa.
+    Se a Pessoa tiver só nome, este é exibido.
+
+    ## Examples
+
+      iex> alias Pessoas.Pessoa
+      iex> joao = %Pessoa{nome: "João", sobrenome: "Carvalho"}
+      iex> joao |> Pessoa.nome_completo()
+      "João Carvalho"
+
+      iex> alias Pessoas.Pessoa
+      iex> madonna = %Pessoa{nome: "Madonna"}
+      iex> madonna |> Pessoa.nome_completo()
+      "Madonna"
+
+  """
+  def nome_completo(%__MODULE__{nome: nome, sobrenome: nil}) do
+    "#{nome}"
+  end
+
   def nome_completo(%__MODULE__{nome: nome, sobrenome: sobrenome}) do
     "#{nome} #{sobrenome}"
   end
